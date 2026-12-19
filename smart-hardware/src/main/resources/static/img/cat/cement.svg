@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="Inter,Segoe UI,Arial,sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0e7ff"/><stop offset="1" stop-color="#c7d2fe"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#bg)"/><ellipse cx="200" cy="268" rx="130" ry="14" fill="#0f172a" opacity=".12"/>
+
+<g transform="rotate(-8 140 170)"><rect x="70" y="80" width="130" height="180" rx="14" fill="#94a3b8"/><rect x="70" y="80" width="130" height="30" rx="14" fill="#7c8ba1"/></g>
+<rect x="150" y="62" width="150" height="205" rx="16" fill="#a8b3c4"/><rect x="150" y="62" width="150" height="36" rx="16" fill="#8c99ad"/><rect x="150" y="62" width="150" height="205" rx="16" fill="url(#sh)"/>
+<rect x="150" y="125" width="150" height="82" fill="#fff"/><rect x="150" y="125" width="150" height="10" fill="#dc2626"/><rect x="150" y="197" width="150" height="10" fill="#1d4ed8"/>
+<text x="225" y="165" text-anchor="middle" font-size="25" font-weight="800" fill="#0f172a">CEMENT</text><text x="225" y="187" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">OPC 42.5 · 50 kg</text></svg>

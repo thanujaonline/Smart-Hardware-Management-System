@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="Inter,Segoe UI,Arial,sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fce7f3"/><stop offset="1" stop-color="#fbcfe8"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#bg)"/><ellipse cx="200" cy="268" rx="130" ry="14" fill="#0f172a" opacity=".12"/>
+
+<path d="M150 112 Q135 190 150 252 Q200 270 250 252 Q265 190 250 112 Z" fill="#e5e7eb"/><path d="M150 112 Q135 190 150 252 Q200 270 250 252 Q265 190 250 112 Z" fill="url(#sh)"/>
+<path d="M141 168 Q200 184 259 168 L257 222 Q200 238 143 222 Z" fill="#6366f1"/><text x="200" y="208" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">PAINT</text>
+<ellipse cx="200" cy="112" rx="52" ry="14" fill="#d1d5db"/><ellipse cx="200" cy="108" rx="46" ry="10" fill="#818cf8"/><path d="M168 108 Q166 140 172 150 Q180 156 184 146 Q186 128 184 112 Z" fill="#818cf8"/>
+<path d="M150 112 Q200 40 250 112" fill="none" stroke="#9ca3af" stroke-width="5" stroke-linecap="round"/></svg>

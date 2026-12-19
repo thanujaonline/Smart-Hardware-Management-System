@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${title} + ' | Sasiri Hardware'">Sasiri Hardware</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"><link rel="stylesheet" th:href="@{/css/shop.css}"></head>
+<body>
+<header th:fragment="header(active)" class="sh-header"><div class="sh-wrap">
+<a class="sh-logo" th:href="@{/shop}"><span class="sh-mark">S</span><span><b>Sasiri Hardware</b><small>Building materials &amp; tools</small></span></a>
+<form class="sh-search" th:action="@{/shop}" method="get"><input name="q" th:value="${q}" placeholder="Search cement, paint, pipes..."><button>Search</button></form>
+<nav class="sh-nav"><a th:href="@{/shop}" th:classappend="${active == 'shop'} ? 'on'">Shop</a>
+<a th:href="@{/shop/orders}" th:classappend="${active == 'orders'} ? 'on'" sec:authorize="isAuthenticated()">My orders</a>
+<a th:href="@{/shop/cart}" th:classappend="${active == 'cart'} ? 'on'">&#128722; Cart<span class="sh-badge" th:text="${cartCount}">0</span></a>
+<span sec:authorize="isAuthenticated()"><a th:href="@{/dashboard}" sec:authorize="hasAnyRole('ADMIN','CASHIER','STOREKEEPER','SUPPLIER')">Staff panel</a>
+<form th:action="@{/logout}" method="post"><button class="sh-link">Logout</button></form></span>
+<span sec:authorize="!isAuthenticated()"><a th:href="@{/login}">Login</a><a class="sh-btn" th:href="@{/register}">Register</a></span></nav></div></header>
+<footer th:fragment="footer" class="sh-foot"><div class="sh-wrap"><div><b>Sasiri Hardware</b>Cement, steel, sand, pipes, paint, timber, roofing and tools &mdash; order online and we pack it for delivery or pickup.<br><small>Edit the address and phone number in templates/shop/fragments.html</small></div>
+<div><b>Shop</b><a th:href="@{/shop}">All products</a><a th:href="@{/shop/orders}">Track my order</a><a th:href="@{/shop/cart}">My cart</a></div>
+<div><b>Pay your way</b>Credit / debit card<br>Bank transfer<br>Cash on delivery</div></div></footer>
+</body></html>

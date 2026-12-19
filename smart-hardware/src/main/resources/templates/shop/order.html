@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{shop/fragments :: head('Order')}"></head>
+<body class="site">
+<header th:replace="~{shop/fragments :: header('orders')}"></header>
+<main class="sh-wrap sh-page"><h1 th:text="'Order #' + ${o.id}"></h1>
+<p class="sh-msg ok" th:if="${msg}" th:text="${msg}"></p><p class="sh-msg err" th:if="${error}" th:text="${error}"></p>
+<p class="sh-msg err" th:if="${o.status.name() == 'CANCELLED'}">This order was cancelled.</p>
+<div class="sh-steps" th:unless="${o.status.name() == 'CANCELLED'}">
+<div class="sh-step done">Placed<small th:text="${#temporals.format(o.createdAt,'MMM d HH:mm')}"></small></div>
+<div class="sh-step" th:classappend="${o.packedAt != null} ? 'done'">Packed<small th:text="${o.packedAt != null} ? ${#temporals.format(o.packedAt,'MMM d HH:mm')} : ''"></small></div>
+<div class="sh-step" th:classappend="${o.readyAt != null} ? 'done'">Ready<small th:text="${o.readyAt != null} ? ${#temporals.format(o.readyAt,'MMM d HH:mm')} : ''"></small></div>
+<div class="sh-step" th:classappend="${o.deliveredAt != null} ? 'done'">Delivered<small th:text="${o.deliveredAt != null} ? ${#temporals.format(o.deliveredAt,'MMM d HH:mm')} : ''"></small></div></div>
+<div class="sh-two"><div class="sh-box"><h2>Items</h2>
+<div class="sh-line" th:each="i : ${o.items}"><img th:src="@{${i.product.image}}" alt=""><div class="nm"><b th:text="${i.product.name}"></b><small th:text="${i.quantity.stripTrailingZeros().toPlainString()} + ' ' + ${#strings.toLowerCase(i.product.baseUnit.name())} + ' &times; LKR ' + ${i.unitPrice}"></small></div><b th:text="'LKR ' + ${i.lineTotal}"></b></div>
+<div class="sh-sum t"><span>Total</span><span th:text="'LKR ' + ${#numbers.formatDecimal(o.total,1,'COMMA',2,'POINT')}"></span></div></div>
+<div><div class="sh-box"><h2>Payment</h2>
+<p th:if="${o.paymentMethod != null}"><b th:text="${o.paymentMethod.label}"></b><span th:if="${o.cardLast4 != null}" th:text="' (card ending ' + ${o.cardLast4} + ')'"></span><br>
+<span class="sh-pill" th:classappend="${o.paymentStatus != null and o.paymentStatus.name() == 'PAID'} ? 'g' : 'a'" th:text="${o.paymentStatus != null} ? ${o.paymentStatus.label} : ''"></span></p>
+<p th:if="${o.paymentMethod == null}" class="sh-sub">No payment details were recorded for this older order.</p>
+<div class="sh-bank" th:if="${o.paymentMethod != null and o.paymentMethod.name() == 'BANK_TRANSFER'}">Shop account: <b th:text="${bank.name}"></b> &middot; <b th:text="${bank.accountNo}"></b> (<span th:text="${bank.accountName}"></span>, <span th:text="${bank.branch}"></span>)<br>
+You transferred: <b th:text="'LKR ' + ${o.transferAmount}"></b> from <b th:text="${o.transferBank}"></b><br><span th:if="${o.bankReference != null}">Reference: <b th:text="${o.bankReference}"></b><br></span>
+<a th:if="${o.slipUrl != null}" th:href="@{${o.slipUrl}}" target="_blank">View your bank slip</a><br><small class="sh-note" th:if="${o.paymentStatus != null and o.paymentStatus.name() != 'PAID'}">We will confirm your transfer shortly.</small></div></div>
+<div class="sh-box"><h2>Delivery</h2><p><b th:text="${o.fulfilment.name() == 'DELIVERY'} ? 'Delivery' : 'Pickup at shop'"></b><br><span th:text="${o.address}"></span><br><span th:text="${o.phone}"></span></p>
+<form th:if="${o.status.name() == 'PLACED'}" th:action="@{/shop/orders/{id}/cancel(id=${o.id})}" method="post" onsubmit="return confirm('Cancel this order?')"><button class="ghost">Cancel order</button></form></div>
+<a th:href="@{/shop/orders}">&larr; My orders</a></div></div></main>
+<footer th:replace="~{shop/fragments :: footer}"></footer>
+</body></html>

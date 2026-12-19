@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{shop/fragments :: head('Shop')}"></head>
+<body class="site">
+<header th:replace="~{shop/fragments :: header('shop')}"></header>
+<section class="sh-hero" th:if="${home}"><div class="sh-wrap"><div><span class="sh-tag">Sasiri Hardware &middot; online store</span>
+<h1>Everything you need to <em>build</em>, delivered.</h1><p>Cement, steel, sand, pipes, paint, timber, roofing and tools. See live stock, order the exact amount you need, and pay by card, bank transfer or cash on delivery.</p>
+<a class="sh-cta" href="#products">Shop now</a></div><img th:src="@{/img/hero.svg}" alt="Hard hat and tools"></div></section>
+<section class="sh-perks" th:if="${home}"><div class="sh-wrap"><div class="sh-perk"><i>&#128230;</i><span><b>Live stock</b>Only what we really have</span></div><div class="sh-perk"><i>&#128207;</i><span><b>Exact amounts</b>Whole bags, 2.5 m of pipe</span></div>
+<div class="sh-perk"><i>&#128179;</i><span><b>3 ways to pay</b>Card, bank, cash on delivery</span></div><div class="sh-perk"><i>&#128666;</i><span><b>Delivery or pickup</b>Track every step</span></div></div></section>
+<section class="sh-sec" th:if="${home}"><div class="sh-wrap"><h2>Shop by category</h2><p>Pick a category to see what is in stock.</p>
+<div class="sh-tiles"><a class="sh-tile" th:each="t : ${tiles}" th:href="@{/shop(category=${t.name})}"><img th:src="@{${t.image}}" th:alt="${t.name}"><span th:text="${t.name}"></span></a></div></div></section>
+<section class="sh-sec" id="products"><div class="sh-wrap">
+<h2 th:text="${q != null and q != ''} ? ('Results for ' + ${q}) : (${category != null and category != ''} ? ${category} : 'All products')">All products</h2>
+<p class="sh-sub" th:text="${#lists.size(products)} + ' products available'"></p>
+<p class="sh-msg ok" th:if="${msg}" th:text="${msg}"></p><p class="sh-msg err" th:if="${error}" th:text="${error}"></p>
+<div class="sh-pills"><a th:classappend="${category == null or category == ''} ? 'on'" th:href="@{/shop(q=${q})}">All</a>
+<a th:each="c : ${categories}" th:classappend="${c == category} ? 'on'" th:href="@{/shop(category=${c},q=${q})}" th:text="${c}"></a></div>
+<div class="sh-grid"><article class="sh-card" th:each="p : ${products}">
+<div class="sh-img"><img th:src="@{${p.image}}" th:alt="${p.name}" loading="lazy"><span class="sh-stock" th:classappend="${p.quantity.signum() <= 0} ? 'r' : (${p.quantity.compareTo(p.reorderLevel) <= 0} ? 'a')"
+ th:text="${p.quantity.signum() <= 0} ? 'Out of stock' : (${p.quantity.stripTrailingZeros().toPlainString()} + ' ' + ${#strings.toLowerCase(p.baseUnit.name())} + ' in stock')"></span></div>
+<div class="sh-body"><span class="sh-cat" th:text="${p.category}"></span><h3 th:text="${p.name}"></h3>
+<div class="sh-price"><span th:text="'LKR ' + ${#numbers.formatDecimal(p.sellingPrice,1,'COMMA',2,'POINT')}"></span> <small th:text="'/ ' + ${#strings.toLowerCase(p.baseUnit.name())}"></small></div>
+<form th:action="@{/shop/cart/add}" method="post" class="sh-add"><input type="hidden" name="productId" th:value="${p.id}">
+<input type="number" name="qty" value="1" required th:attr="step=${p.baseUnit.wholeOnly() ? '1' : '0.1'},min=${p.baseUnit.wholeOnly() ? '1' : '0.1'}">
+<button th:disabled="${p.quantity.signum() <= 0}">Add to cart</button></form></div></article></div>
+<p class="sh-sub" th:if="${#lists.isEmpty(products)}">No products found. Try another search or category.</p></div></section>
+<footer th:replace="~{shop/fragments :: footer}"></footer>
+</body></html>

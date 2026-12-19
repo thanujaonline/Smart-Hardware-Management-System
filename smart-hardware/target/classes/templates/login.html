@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in | Sasiri Hardware</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body class="auth">
+<div class="auth-wrap"><section class="hero hw"><div class="hw-top"><div class="logo big">S</div><div><h1>Sasiri Hardware</h1><p>Building materials &amp; tools</p></div></div>
+<img class="hw-art" th:src="@{/img/hero.svg}" alt="Hard hat and tools">
+<ul><li><span>&#128230;</span> Live stock with item-number lookup</li><li><span>&#129534;</span> Fast billing, card payments &amp; PDF receipts</li><li><span>&#129309;</span> Contractor credit with limits</li><li><span>&#128200;</span> Real-time profit dashboard</li></ul></section>
+<section class="panel"><h2>Sign in</h2>
+<p class="ok" th:if="${param.registered}">Account created. Please sign in.</p><p class="err" th:if="${param.error}">Wrong email or password.</p><p class="ok" th:if="${param.logout}">You have been signed out.</p>
+<form th:action="@{/login}" method="post"><label>Email</label><input name="username" placeholder="you@email.com" required autofocus><label>Password</label><input name="password" type="password" placeholder="Your password" required><button class="wide-btn">Sign in</button></form>
+<p class="muted">New customer? <a th:href="@{/register}">Create an account</a> &middot; <a th:href="@{/shop}">Browse the shop</a></p></section></div>
+</body></html>

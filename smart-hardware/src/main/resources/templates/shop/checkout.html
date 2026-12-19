@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{shop/fragments :: head('Checkout')}"></head>
+<body class="site">
+<header th:replace="~{shop/fragments :: header('cart')}"></header>
+<main class="sh-wrap sh-page"><h1>Checkout</h1><p class="sh-sub">Delivery details and payment method.</p>
+<p class="sh-msg err" th:if="${error}" th:text="${error}"></p>
+<form th:action="@{/shop/checkout}" method="post" id="cof" enctype="multipart/form-data"><div class="sh-two"><div>
+<div class="sh-box"><h2>1. Delivery</h2>
+<div class="sh-pay"><label class="sh-opt" th:each="f : ${fulfilments}"><input type="radio" name="fulfilment" th:value="${f}" th:checked="${fulfilmentSel == f}" required>
+<span th:text="${f.name() == 'DELIVERY'} ? 'Deliver to my address' : 'I will pick it up at the shop'"></span></label></div>
+<label class="sh-note">Delivery address</label><input name="address" th:value="${addr}" placeholder="House no, street, town (needed for delivery)">
+<label class="sh-note">Contact phone</label><input name="phone" th:value="${ph}" placeholder="07X XXX XXXX" required>
+<label class="sh-note">Note (optional)</label><input name="note" th:value="${nt}" placeholder="Anything we should know?"></div>
+<div class="sh-box"><h2>2. Payment method</h2><div class="sh-pay">
+<label class="sh-opt" th:each="p : ${payments}"><input type="radio" name="payment" th:value="${p}" th:checked="${pay == p}" required>
+<span th:text="${p.label}"></span></label></div>
+<div class="sh-panel" data-pay="CARD"><div class="sh-note" style="margin:0 0 6px">Card payment is checked here; only the last 4 digits are saved. The full number and CVV are never stored.</div>
+<label>Card number</label><input name="cardNumber" id="cn" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="1234 5678 9012 3456">
+<label>Name on card</label><input name="cardName" th:value="${cardNameVal}" autocomplete="off" placeholder="As printed on the card">
+<div class="sh-row2"><div><label>Expiry (future date only)</label><input type="month" name="cardExpiry" th:attr="min=${minExpiry}" placeholder="MM/YY"></div>
+<div><label>CVV</label><input name="cardCvv" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="123"></div></div></div>
+<div class="sh-panel" data-pay="BANK_TRANSFER"><div class="sh-bank">Transfer <b th:text="'LKR ' + ${#numbers.formatDecimal(total,1,'COMMA',2,'POINT')}"></b> to:<br>
+Bank: <b th:text="${bank.name}"></b><br>Account name: <b th:text="${bank.accountName}"></b><br>Account no: <b th:text="${bank.accountNo}"></b><br>Branch: <b th:text="${bank.branch}"></b></div>
+<label>Your bank (the bank you transferred from)</label><input name="transferBank" th:value="${tBank}" list="banks" placeholder="e.g. Commercial Bank">
+<datalist id="banks"><option>Sampath Bank</option><option>Commercial Bank</option><option>Bank of Ceylon</option><option>People's Bank</option><option>Hatton National Bank</option><option>National Savings Bank</option><option>Seylan Bank</option><option>DFCC Bank</option><option>NDB Bank</option><option>Nations Trust Bank</option><option>Pan Asia Bank</option><option>Union Bank</option></datalist>
+<label>Amount you transferred (LKR)</label><input name="transferAmount" type="number" step="0.01" th:attr="min=${total}" th:value="${tAmount != null} ? ${tAmount} : ${total}">
+<label>Bank slip &mdash; photo or PDF (max 5 MB)</label><input name="slip" type="file" accept="image/*,application/pdf">
+<label>Transfer reference (optional)</label><input name="bankReference" th:value="${bankRef}" placeholder="Reference number on the slip">
+<div class="sh-note">We pack your order after the shop checks your slip and confirms the transfer.</div></div>
+<div class="sh-panel" data-pay="CASH_ON_DELIVERY"><b>Pay in cash when you receive (or collect) your order.</b><div class="sh-note">Please keep the exact amount ready.</div></div></div></div>
+<div class="sh-box" style="position:sticky;top:90px"><h2>Order summary</h2>
+<div class="sh-line" th:each="l : ${lines}"><img th:src="@{${l.product.image}}" alt=""><div class="nm"><b th:text="${l.product.name}"></b><small th:text="${l.qty.stripTrailingZeros().toPlainString()} + ' ' + ${#strings.toLowerCase(l.product.baseUnit.name())}"></small></div><b th:text="'LKR ' + ${#numbers.formatDecimal(l.total,1,'COMMA',2,'POINT')}"></b></div>
+<div class="sh-sum t"><span>Total</span><span th:text="'LKR ' + ${#numbers.formatDecimal(total,1,'COMMA',2,'POINT')}"></span></div>
+<button class="sh-big">Place order</button><a th:href="@{/shop/cart}" class="sh-note">&larr; Back to cart</a></div></div></form></main>
+<script>(function(){
+var radios=document.querySelectorAll('input[name=payment]'),panels=document.querySelectorAll('.sh-panel');
+function show(){var v=document.querySelector('input[name=payment]:checked');v=v?v.value:'';
+ panels.forEach(function(p){var on=p.dataset.pay===v;p.hidden=!on;p.querySelectorAll('input').forEach(function(i){i.disabled=!on})});
+ var cn=document.getElementById('cn'),card=v==='CARD';
+ ['cardNumber','cardName','cardExpiry','cardCvv'].forEach(function(n){var e=document.querySelector('[name='+n+']');if(e)e.required=card});
+ ['transferBank','transferAmount','slip'].forEach(function(n){var e=document.querySelector('[name='+n+']');if(e)e.required=(v==='BANK_TRANSFER')})}
+radios.forEach(function(r){r.addEventListener('change',show)});show();
+var cn=document.getElementById('cn');cn.addEventListener('input',function(){var d=cn.value.replace(/\D/g,'').slice(0,19);cn.value=d.replace(/(.{4})/g,'$1 ').trim()});
+})();</script>
+<footer th:replace="~{shop/fragments :: footer}"></footer>
+</body></html>

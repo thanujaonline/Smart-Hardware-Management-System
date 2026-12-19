@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{shop/fragments :: head('Your cart')}"></head>
+<body class="site">
+<header th:replace="~{shop/fragments :: header('cart')}"></header>
+<main class="sh-wrap sh-page"><h1>Your cart</h1><p class="sh-sub">Check your items, then continue to delivery and payment.</p>
+<p class="sh-msg ok" th:if="${msg}" th:text="${msg}"></p><p class="sh-msg err" th:if="${error}" th:text="${error}"></p>
+<div class="sh-two"><div class="sh-box"><h2>Items</h2>
+<div class="sh-line" th:each="l : ${lines}"><img th:src="@{${l.product.image}}" alt=""><div class="nm"><b th:text="${l.product.name}"></b>
+<small th:text="${l.qty.stripTrailingZeros().toPlainString()} + ' ' + ${#strings.toLowerCase(l.product.baseUnit.name())} + ' &times; LKR ' + ${#numbers.formatDecimal(l.product.sellingPrice,1,'COMMA',2,'POINT')}"></small></div>
+<b th:text="'LKR ' + ${#numbers.formatDecimal(l.total,1,'COMMA',2,'POINT')}"></b>
+<form th:action="@{/shop/cart/remove}" method="post"><input type="hidden" name="productId" th:value="${l.product.id}"><button class="ghost" title="Remove">Remove</button></form></div>
+<p class="sh-sub" th:if="${#lists.isEmpty(lines)}">Your cart is empty.</p>
+<a th:href="@{/shop}">&larr; Continue shopping</a></div>
+<div class="sh-box"><h2>Order summary</h2><div class="sh-sum"><span>Subtotal</span><span th:text="'LKR ' + ${#numbers.formatDecimal(total,1,'COMMA',2,'POINT')}"></span></div>
+<div class="sh-sum t"><span>Total</span><span th:text="'LKR ' + ${#numbers.formatDecimal(total,1,'COMMA',2,'POINT')}"></span></div>
+<a class="btn sh-big" th:href="@{/shop/checkout}" th:if="${!#lists.isEmpty(lines)}">Proceed to checkout</a>
+<p class="sh-note" sec:authorize="!isAuthenticated()">You will be asked to log in or register first. Your cart is kept.</p></div></div></main>
+<footer th:replace="~{shop/fragments :: footer}"></footer>
+</body></html>

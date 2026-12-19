@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{shop/fragments :: head('My orders')}"></head>
+<body class="site">
+<header th:replace="~{shop/fragments :: header('orders')}"></header>
+<main class="sh-wrap sh-page"><h1>My orders</h1><p class="sh-sub">Track every order from Placed to Delivered.</p>
+<div class="sh-box"><table class="sh-table"><tr><th>Order</th><th>Date</th><th>Status</th><th>Payment</th><th>Total</th><th></th></tr>
+<tr th:each="o : ${orders}"><td th:text="'#' + ${o.id}"></td><td th:text="${#temporals.format(o.createdAt,'yyyy-MM-dd HH:mm')}"></td>
+<td><span class="sh-pill" th:classappend="${o.status.name() == 'DELIVERED'} ? 'g' : (${o.status.name() == 'CANCELLED'} ? 'r' : '')" th:text="${o.status}"></span></td>
+<td><span class="sh-pill" th:classappend="${o.paymentStatus != null and o.paymentStatus.name() == 'PAID'} ? 'g' : 'a'" th:text="${o.paymentStatus != null} ? ${o.paymentStatus.label} : '-'"></span></td>
+<td th:text="'LKR ' + ${#numbers.formatDecimal(o.total,1,'COMMA',2,'POINT')}"></td><td><a th:href="@{/shop/orders/{id}(id=${o.id})}">Track</a></td></tr></table>
+<p class="sh-sub" th:if="${#lists.isEmpty(orders)}">You have no orders yet.</p><a th:href="@{/shop}">&larr; Back to shop</a></div></main>
+<footer th:replace="~{shop/fragments :: footer}"></footer>
+</body></html>

@@ -1,0 +1,9 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Register - Sasiri Hardware</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&amp;display=swap" rel="stylesheet"><link rel="stylesheet" th:href="@{/css/style.css}"></head><body class="auth">
+<div class="auth-wrap"><section class="hero hw"><div class="hw-top"><div class="logo big">S</div><div><h1>Sasiri Hardware</h1><p>Order online</p></div></div><img class="hw-art" th:src="@{/img/hero.svg}" alt="Hard hat and tools">
+<ul><li><span>&#128722;</span> Whole bags, or 2.5 m of pipe &mdash; exact amounts</li><li><span>&#128179;</span> Pay by card, bank transfer or cash on delivery</li><li><span>&#128666;</span> Track Placed &rarr; Packed &rarr; Ready &rarr; Delivered</li></ul></section>
+<section class="panel"><h2>Create customer account</h2>
+<form th:action="@{/register}" th:object="${user}" method="post">
+<label>Full name</label><input th:field="*{fullName}" placeholder="Your name"><span class="err" th:errors="*{fullName}"></span>
+<label>Email</label><input th:field="*{email}" placeholder="you@email.com"><span class="err" th:errors="*{email}"></span>
+<label>Password</label><input type="password" th:field="*{password}" placeholder="At least 6 characters"><span class="err" th:errors="*{password}"></span>
+<button class="wide-btn">Register</button></form><p class="muted">Already registered? <a th:href="@{/login}">Sign in</a></p></section></div></body></html>
